@@ -1,0 +1,27 @@
+# Configuración del clúster kind para el Proyecto HPC de Detección de Bordes
+# 1 nodo control-plane + 3 nodos worker en Kubernetes v1.33 (soporte GA de backoffLimitPerIndex)
+# La variable ${DATA_DIR} se sustituye al crear el clúster con la ruta absoluta a ./datos
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: hpc-bordes
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.33.1
+    extraMounts:
+      - hostPath: "${DATA_DIR}"
+        containerPath: /data
+  - role: worker
+    image: kindest/node:v1.33.1
+    extraMounts:
+      - hostPath: "${DATA_DIR}"
+        containerPath: /data
+  - role: worker
+    image: kindest/node:v1.33.1
+    extraMounts:
+      - hostPath: "${DATA_DIR}"
+        containerPath: /data
+  - role: worker
+    image: kindest/node:v1.33.1
+    extraMounts:
+      - hostPath: "${DATA_DIR}"
+        containerPath: /data

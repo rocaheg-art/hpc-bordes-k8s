@@ -1,0 +1,76 @@
+# Plantilla de Job indexado de Kubernetes para detección de bordes por lotes
+# Variables sustituidas por envsubst / Python antes de aplicar con kubectl:
+#   JOB_NAME, COMPLETIONS, PARALLELISM, STRATEGY, INPUT_DIR, OUTPUT_DIR,
+#   MAX_IMAGES, SAVE_EDGES, FAIL_INDEX
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${JOB_NAME}
+  labels:
+    app: hpc-bordes
+    strategy: ${STRATEGY}
+spec:
+  # Modo indexado: Kubernetes inyecta JOB_COMPLETION_INDEX (0..COMPLETIONS-1) a cada pod
+  completionMode: Indexed
+  completions: ${COMPLETIONS}
+  parallelism: ${PARALLELISM}
+  # Tolerancia a fallos independiente por índice (GA en Kubernetes 1.33+)
+  backoffLimitPerIndex: 2
+  maxFailedIndexes: 5
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: hpc-bordes
+        job-name: ${JOB_NAME}
+    spec:
+      restartPolicy: Never
+      # Preferir distribución equitativa de los pods entre los 3 nodos worker
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              job-name: ${JOB_NAME}
+      containers:
+        - name: worker
+          image: bordes:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TOTAL_TASKS
+              value: "${COMPLETIONS}"
+            - name: STRATEGY
+              value: "${STRATEGY}"
+            - name: INPUT_DIR
+              value: "${INPUT_DIR}"
+            - name: OUTPUT_DIR
+              value: "${OUTPUT_DIR}"
+            - name: MAX_IMAGES
+              value: "${MAX_IMAGES}"
+            - name: SAVE_EDGES
+              value: "${SAVE_EDGES}"
+            - name: FAIL_INDEX
+              value: "${FAIL_INDEX}"
+            # Nombre real del nodo worker donde corre el pod (Downward API)
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          # Control explícito de CPU y memoria para evitar OOM y medir contención
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+            limits:
+              cpu: "1000m"
+              memory: "384Mi"
+          volumeMounts:
+            - name: datos-compartidos
+              mountPath: /data
+      volumes:
+        # Volumen hostPath mapeado al directorio ./datos compartido en los 3 workers
+        - name: datos-compartidos
+          hostPath:
+            path: /data
+            type: Directory
