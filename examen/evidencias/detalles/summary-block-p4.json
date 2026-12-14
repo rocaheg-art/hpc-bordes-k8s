@@ -1,0 +1,201 @@
+{
+  "strategy": "block",
+  "num_tasks": 16,
+  "total_images": 5000,
+  "total_processed_ok": 5000,
+  "total_errors": 0,
+  "total_rows_csv": 5000,
+  "total_bytes": 182681821,
+  "total_megapixels": 885.6693,
+  "min_compute_seconds": 4.7827,
+  "mean_compute_seconds": 5.6646,
+  "max_compute_seconds": 6.396,
+  "load_imbalance": 1.1291,
+  "mean_list_seconds": 0.1614,
+  "max_list_seconds": 0.7571,
+  "slowest_task": {
+    "index": 15,
+    "compute_seconds": 6.396,
+    "num_images": 312,
+    "total_bytes": 12896363,
+    "total_megapixels": 61.6794,
+    "node_name": "k3s-worker2"
+  },
+  "fastest_task": {
+    "index": 14,
+    "compute_seconds": 4.7827,
+    "num_images": 312,
+    "total_bytes": 13354490,
+    "total_megapixels": 47.446,
+    "node_name": "k3s-lider"
+  },
+  "first_worker_start_epoch": 1797229178.4427,
+  "last_worker_end_epoch": 1797229214.4068,
+  "nodes_distribution": {
+    "k3s-worker1": 5,
+    "k3s-lider": 4,
+    "k3s-worker2": 7
+  },
+  "per_task": [
+    {
+      "index": 0,
+      "node_name": "k3s-worker1",
+      "num_images": 313,
+      "total_bytes": 10052706,
+      "total_megapixels": 57.9371,
+      "list_seconds": 0.0972,
+      "compute_seconds": 5.8987,
+      "total_seconds": 5.9976
+    },
+    {
+      "index": 1,
+      "node_name": "k3s-lider",
+      "num_images": 313,
+      "total_bytes": 8745219,
+      "total_megapixels": 54.6461,
+      "list_seconds": 0.0964,
+      "compute_seconds": 5.7695,
+      "total_seconds": 5.8673
+    },
+    {
+      "index": 2,
+      "node_name": "k3s-worker2",
+      "num_images": 313,
+      "total_bytes": 10289447,
+      "total_megapixels": 54.6427,
+      "list_seconds": 0.0607,
+      "compute_seconds": 5.3563,
+      "total_seconds": 5.4172
+    },
+    {
+      "index": 3,
+      "node_name": "k3s-worker2",
+      "num_images": 313,
+      "total_bytes": 9548666,
+      "total_megapixels": 55.1303,
+      "list_seconds": 0.1019,
+      "compute_seconds": 5.5202,
+      "total_seconds": 5.6235
+    },
+    {
+      "index": 4,
+      "node_name": "k3s-worker2",
+      "num_images": 313,
+      "total_bytes": 10199080,
+      "total_megapixels": 56.1202,
+      "list_seconds": 0.1434,
+      "compute_seconds": 5.4686,
+      "total_seconds": 5.6138
+    },
+    {
+      "index": 5,
+      "node_name": "k3s-worker1",
+      "num_images": 313,
+      "total_bytes": 12879411,
+      "total_megapixels": 57.6305,
+      "list_seconds": 0.2786,
+      "compute_seconds": 5.4868,
+      "total_seconds": 5.7751
+    },
+    {
+      "index": 6,
+      "node_name": "k3s-lider",
+      "num_images": 313,
+      "total_bytes": 11875700,
+      "total_megapixels": 61.2133,
+      "list_seconds": 0.2383,
+      "compute_seconds": 5.8596,
+      "total_seconds": 6.1001
+    },
+    {
+      "index": 7,
+      "node_name": "k3s-worker2",
+      "num_images": 313,
+      "total_bytes": 12073129,
+      "total_megapixels": 60.3165,
+      "list_seconds": 0.1158,
+      "compute_seconds": 6.0482,
+      "total_seconds": 6.1643
+    },
+    {
+      "index": 8,
+      "node_name": "k3s-worker1",
+      "num_images": 312,
+      "total_bytes": 10241824,
+      "total_megapixels": 44.5934,
+      "list_seconds": 0.0874,
+      "compute_seconds": 4.8139,
+      "total_seconds": 4.903
+    },
+    {
+      "index": 9,
+      "node_name": "k3s-worker1",
+      "num_images": 312,
+      "total_bytes": 13968960,
+      "total_megapixels": 55.2226,
+      "list_seconds": 0.1226,
+      "compute_seconds": 5.6076,
+      "total_seconds": 5.7327
+    },
+    {
+      "index": 10,
+      "node_name": "k3s-lider",
+      "num_images": 312,
+      "total_bytes": 11723448,
+      "total_megapixels": 55.2579,
+      "list_seconds": 0.0952,
+      "compute_seconds": 5.8786,
+      "total_seconds": 5.9755
+    },
+    {
+      "index": 11,
+      "node_name": "k3s-worker2",
+      "num_images": 312,
+      "total_bytes": 12109755,
+      "total_megapixels": 55.2166,
+      "list_seconds": 0.1371,
+      "compute_seconds": 5.8718,
+      "total_seconds": 6.0109
+    },
+    {
+      "index": 12,
+      "node_name": "k3s-worker1",
+      "num_images": 312,
+      "total_bytes": 11653335,
+      "total_megapixels": 55.7876,
+      "list_seconds": 0.0733,
+      "compute_seconds": 6.1248,
+      "total_seconds": 6.1993
+    },
+    {
+      "index": 13,
+      "node_name": "k3s-worker2",
+      "num_images": 312,
+      "total_bytes": 11070288,
+      "total_megapixels": 52.8291,
+      "list_seconds": 0.7571,
+      "compute_seconds": 5.7506,
+      "total_seconds": 6.5082
+    },
+    {
+      "index": 14,
+      "node_name": "k3s-lider",
+      "num_images": 312,
+      "total_bytes": 13354490,
+      "total_megapixels": 47.446,
+      "list_seconds": 0.0773,
+      "compute_seconds": 4.7827,
+      "total_seconds": 4.8611
+    },
+    {
+      "index": 15,
+      "node_name": "k3s-worker2",
+      "num_images": 312,
+      "total_bytes": 12896363,
+      "total_megapixels": 61.6794,
+      "list_seconds": 0.0997,
+      "compute_seconds": 6.396,
+      "total_seconds": 6.4967
+    }
+  ]
+}

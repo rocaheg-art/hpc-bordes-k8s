@@ -1,0 +1,70 @@
+# Plantilla de Job indexado para el clúster real (k3s + NFS ReadWriteMany + GHCR)
+# Diferencias clave frente a kind:
+#   1. Imagen pública multi-arquitectura desde GitHub Container Registry (ghcr.io/rocaheg-art/bordes:1.0)
+#   2. Volumen compartido por red via PersistentVolumeClaim (pvc-datos-nfs) en lugar de hostPath
+#   3. topologySpreadConstraints para distribuir pods entre todos los nodos del clúster
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${JOB_NAME}
+  labels:
+    app: hpc-bordes-cluster
+    strategy: ${STRATEGY}
+spec:
+  completionMode: Indexed
+  completions: ${COMPLETIONS}
+  parallelism: ${PARALLELISM}
+  backoffLimitPerIndex: 2
+  maxFailedIndexes: 5
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: hpc-bordes-cluster
+        job-name: ${JOB_NAME}
+    spec:
+      restartPolicy: Never
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              job-name: ${JOB_NAME}
+      containers:
+        - name: worker
+          image: ghcr.io/rocaheg-art/bordes:1.0
+          imagePullPolicy: ${IMAGE_PULL_POLICY}
+          env:
+            - name: TOTAL_TASKS
+              value: "${COMPLETIONS}"
+            - name: STRATEGY
+              value: "${STRATEGY}"
+            - name: INPUT_DIR
+              value: "${INPUT_DIR}"
+            - name: OUTPUT_DIR
+              value: "${OUTPUT_DIR}"
+            - name: MAX_IMAGES
+              value: "${MAX_IMAGES}"
+            - name: SAVE_EDGES
+              value: "${SAVE_EDGES}"
+            - name: FAIL_INDEX
+              value: "${FAIL_INDEX}"
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+            limits:
+              cpu: "1000m"
+              memory: "384Mi"
+          volumeMounts:
+            - name: datos-nfs
+              mountPath: /data
+      volumes:
+        - name: datos-nfs
+          persistentVolumeClaim:
+            claimName: pvc-datos-nfs

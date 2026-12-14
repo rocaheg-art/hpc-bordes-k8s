@@ -1,0 +1,54 @@
+=== PRUEBA DE FALLO DE NODO: kubectl drain k3s-worker2 ===
+job.batch/bordes-drain created
+[1] Esperando a que existan pods activos en k3s-worker2...
+
+[2] Estado ANTES del drain (kubectl get pods -o wide):
+NAME                   READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+bordes-drain-0-9f4nb   1/1     Running   0          2s    10.42.2.14   k3s-worker2   <none>           <none>
+bordes-drain-1-k8jsv   1/1     Running   0          2s    10.42.0.19   k3s-lider     <none>           <none>
+bordes-drain-2-jsrdx   1/1     Running   0          2s    10.42.1.16   k3s-worker1   <none>           <none>
+bordes-drain-3-vbrpf   1/1     Running   0          2s    10.42.2.15   k3s-worker2   <none>           <none>
+
+[3] Ejecutando: kubectl drain k3s-worker2 --ignore-daemonsets --delete-emptydir-data --force
+node/k3s-worker2 cordoned
+evicting pod default/bordes-drain-3-vbrpf
+evicting pod default/bordes-drain-0-9f4nb
+pod/bordes-drain-3-vbrpf evicted
+pod/bordes-drain-0-9f4nb evicted
+node/k3s-worker2 drained
+
+[4] Estado de nodos inmediatamente después del drain:
+NAME          STATUS                     ROLES                  AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION    CONTAINER-RUNTIME
+k3s-lider     Ready                      control-plane,master   29m   v1.33.1+k3s1   172.30.0.10   <none>        Ubuntu 24.04.5 LTS   7.0.14-linuxkit   containerd://2.0.5-k3s1
+k3s-worker1   Ready                      <none>                 28m   v1.33.1+k3s1   172.30.0.11   <none>        Ubuntu 24.04.5 LTS   7.0.14-linuxkit   containerd://2.0.5-k3s1
+k3s-worker2   Ready,SchedulingDisabled   <none>                 27m   v1.33.1+k3s1   172.30.0.12   <none>        Ubuntu 24.04.5 LTS   7.0.14-linuxkit   containerd://2.0.5-k3s1
+
+[5] Esperando a que el Job bordes-drain complete 16/16 en los nodos restantes...
+job.batch/bordes-drain condition met
+
+[6] Estado FINAL de pods tras reprogramación (kubectl get pods -o wide):
+NAME                    READY   STATUS      RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+bordes-drain-1-k8jsv    0/1     Completed   0          39s   10.42.0.19   k3s-lider     <none>           <none>
+bordes-drain-10-n9p7h   0/1     Completed   0          19s   10.42.1.20   k3s-worker1   <none>           <none>
+bordes-drain-11-s5z44   0/1     Completed   0          19s   10.42.0.23   k3s-lider     <none>           <none>
+bordes-drain-12-rfhdh   0/1     Completed   0          10s   10.42.1.22   k3s-worker1   <none>           <none>
+bordes-drain-13-c2plr   0/1     Completed   0          10s   10.42.1.21   k3s-worker1   <none>           <none>
+bordes-drain-14-lmdfs   0/1     Completed   0          10s   10.42.0.24   k3s-lider     <none>           <none>
+bordes-drain-15-bh6m6   0/1     Completed   0          9s    10.42.0.25   k3s-lider     <none>           <none>
+bordes-drain-2-jsrdx    0/1     Completed   0          39s   10.42.1.16   k3s-worker1   <none>           <none>
+bordes-drain-4-djpkb    0/1     Completed   0          30s   10.42.1.17   k3s-worker1   <none>           <none>
+bordes-drain-5-6xzsk    0/1     Completed   0          30s   10.42.0.20   k3s-lider     <none>           <none>
+bordes-drain-6-9fzzh    0/1     Completed   0          29s   10.42.1.18   k3s-worker1   <none>           <none>
+bordes-drain-7-krgx9    0/1     Completed   0          29s   10.42.0.21   k3s-lider     <none>           <none>
+bordes-drain-8-2886t    0/1     Completed   0          19s   10.42.1.19   k3s-worker1   <none>           <none>
+bordes-drain-9-k8bv2    0/1     Completed   0          19s   10.42.0.22   k3s-lider     <none>           <none>
+
+[7] Verificación de integridad con merge.py:
+[merge] tareas=16 fotos=5000 errores=0 estrategia=lpt mean=5.7604s max=6.8858s I=1.1954 mosaico=False
+
+[8] Restaurando k3s-worker2 con kubectl uncordon:
+node/k3s-worker2 uncordoned
+NAME          STATUS   ROLES                  AGE   VERSION
+k3s-lider     Ready    control-plane,master   29m   v1.33.1+k3s1
+k3s-worker1   Ready    <none>                 28m   v1.33.1+k3s1
+k3s-worker2   Ready    <none>                 28m   v1.33.1+k3s1

@@ -1,0 +1,121 @@
+{
+  "strategy": "lpt",
+  "num_tasks": 8,
+  "total_images": 400,
+  "total_processed_ok": 400,
+  "total_errors": 0,
+  "total_rows_csv": 400,
+  "total_bytes": 12468462,
+  "total_megapixels": 72.3998,
+  "min_compute_seconds": 1.2123,
+  "mean_compute_seconds": 1.6051,
+  "max_compute_seconds": 1.8393,
+  "load_imbalance": 1.1459,
+  "mean_list_seconds": 0.1077,
+  "max_list_seconds": 0.1281,
+  "slowest_task": {
+    "index": 4,
+    "compute_seconds": 1.8393,
+    "num_images": 53,
+    "total_bytes": 1558255,
+    "total_megapixels": 9.3166,
+    "node_name": "k3s-worker2"
+  },
+  "fastest_task": {
+    "index": 7,
+    "compute_seconds": 1.2123,
+    "num_images": 53,
+    "total_bytes": 1558222,
+    "total_megapixels": 8.1941,
+    "node_name": "k3s-worker2"
+  },
+  "first_worker_start_epoch": 1797228263.0941,
+  "last_worker_end_epoch": 1797228275.1497,
+  "nodes_distribution": {
+    "k3s-worker1": 3,
+    "k3s-worker2": 4,
+    "k3s-lider": 1
+  },
+  "per_task": [
+    {
+      "index": 0,
+      "node_name": "k3s-worker1",
+      "num_images": 28,
+      "total_bytes": 1558218,
+      "total_megapixels": 11.0311,
+      "list_seconds": 0.1094,
+      "compute_seconds": 1.6422,
+      "total_seconds": 1.7556
+    },
+    {
+      "index": 1,
+      "node_name": "k3s-worker2",
+      "num_images": 53,
+      "total_bytes": 1558214,
+      "total_megapixels": 8.5333,
+      "list_seconds": 0.1281,
+      "compute_seconds": 1.569,
+      "total_seconds": 1.7055
+    },
+    {
+      "index": 2,
+      "node_name": "k3s-lider",
+      "num_images": 53,
+      "total_bytes": 1558101,
+      "total_megapixels": 8.7977,
+      "list_seconds": 0.1091,
+      "compute_seconds": 1.8062,
+      "total_seconds": 1.9224
+    },
+    {
+      "index": 3,
+      "node_name": "k3s-worker1",
+      "num_images": 54,
+      "total_bytes": 1561512,
+      "total_megapixels": 9.1893,
+      "list_seconds": 0.0594,
+      "compute_seconds": 1.5675,
+      "total_seconds": 1.6276
+    },
+    {
+      "index": 4,
+      "node_name": "k3s-worker2",
+      "num_images": 53,
+      "total_bytes": 1558255,
+      "total_megapixels": 9.3166,
+      "list_seconds": 0.1108,
+      "compute_seconds": 1.8393,
+      "total_seconds": 1.9514
+    },
+    {
+      "index": 5,
+      "node_name": "k3s-worker1",
+      "num_images": 53,
+      "total_bytes": 1557951,
+      "total_megapixels": 8.7265,
+      "list_seconds": 0.1201,
+      "compute_seconds": 1.7945,
+      "total_seconds": 1.9202
+    },
+    {
+      "index": 6,
+      "node_name": "k3s-worker2",
+      "num_images": 53,
+      "total_bytes": 1557989,
+      "total_megapixels": 8.6112,
+      "list_seconds": 0.1082,
+      "compute_seconds": 1.4095,
+      "total_seconds": 1.5185
+    },
+    {
+      "index": 7,
+      "node_name": "k3s-worker2",
+      "num_images": 53,
+      "total_bytes": 1558222,
+      "total_megapixels": 8.1941,
+      "list_seconds": 0.1169,
+      "compute_seconds": 1.2123,
+      "total_seconds": 1.3381
+    }
+  ]
+}

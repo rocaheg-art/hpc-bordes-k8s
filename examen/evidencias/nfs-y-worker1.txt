@@ -1,0 +1,23 @@
+[worker] Instalando cliente NFS y comprobando montaje manual desde 172.30.0.10:/srv/datos...
+[worker] Montaje NFS verificado en /mnt/datos-test:
+Filesystem     Type  Size  Used Avail Use% Mounted on
+172.30.0.10:/  nfs4  224G   13G  201G   6% /mnt/datos-test
+total 16
+drwxrwxrwx 4 root root 4096 Dec 14 05:36 .
+drwxr-xr-x 1 root root 4096 Dec 14 05:38 ..
+drwxrwxrwx 3 root root 4096 Dec 14 05:36 entrada
+drwxrwxrwx 2 root root 4096 Dec 14 05:36 salida
+[worker] Uniendo worker (172.30.0.11) al cluster k3s en https://172.30.0.10:6443...
+[INFO]  Skipping k3s download and verify
+[INFO]  Skipping installation of SELinux RPM
+[INFO]  Skipping /usr/local/bin/kubectl symlink to k3s, already exists
+[INFO]  Skipping /usr/local/bin/crictl symlink to k3s, already exists
+[INFO]  Skipping /usr/local/bin/ctr symlink to k3s, already exists
+[INFO]  Creating killall script /usr/local/bin/k3s-killall.sh
+[INFO]  Creating uninstall script /usr/local/bin/k3s-agent-uninstall.sh
+[INFO]  env: Creating environment file /etc/systemd/system/k3s-agent.service.env
+[INFO]  systemd: Creating service file /etc/systemd/system/k3s-agent.service
+[INFO]  systemd: Enabling k3s-agent unit
+Created symlink /etc/systemd/system/multi-user.target.wants/k3s-agent.service → /etc/systemd/system/k3s-agent.service.
+[INFO]  systemd: Starting k3s-agent
+[worker] k3s-agent instalado y unido correctamente.

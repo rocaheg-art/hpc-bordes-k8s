@@ -1,0 +1,20 @@
+{
+  "cold": {
+    "mode": "cold",
+    "node": "k3s-worker1",
+    "image": "ghcr.io/rocaheg-art/bordes:1.0",
+    "wall_create_to_succeeded_s": 17.122,
+    "k8s_created_to_container_started_s": 13.0,
+    "k8s_created_to_finished_s": 13.0,
+    "create_to_python_start_s": 12.782
+  },
+  "warm": {
+    "mode": "warm",
+    "node": "k3s-worker1",
+    "image": "ghcr.io/rocaheg-art/bordes:1.0",
+    "wall_create_to_succeeded_s": 3.455,
+    "k8s_created_to_container_started_s": 1.0,
+    "k8s_created_to_finished_s": 1.0,
+    "create_to_python_start_s": 0.768
+  }
+}

@@ -1,0 +1,80 @@
+# Laboratorio reproducible de 3 nodos Ubuntu 24.04 con systemd, k3s v1.33 y NFS real
+services:
+  k3s-lider:
+    build: .
+    image: ubuntu2404-k3s-nfs:latest
+    container_name: k3s-lider
+    hostname: k3s-lider
+    privileged: true
+    cgroup: private
+    tmpfs:
+      - /run
+      - /run/lock
+      - /tmp
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - k3s-lider-rancher:/var/lib/rancher
+      - k3s-lider-kubelet:/var/lib/kubelet
+      - k3s-nfs-datos:/srv/datos
+    ports:
+      - "16443:6443"
+    networks:
+      k3s-net:
+        ipv4_address: 172.30.0.10
+
+  k3s-worker1:
+    image: ubuntu2404-k3s-nfs:latest
+    container_name: k3s-worker1
+    hostname: k3s-worker1
+    privileged: true
+    cgroup: private
+    depends_on:
+      - k3s-lider
+    tmpfs:
+      - /run
+      - /run/lock
+      - /tmp
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - k3s-worker1-rancher:/var/lib/rancher
+      - k3s-worker1-kubelet:/var/lib/kubelet
+    networks:
+      k3s-net:
+        ipv4_address: 172.30.0.11
+
+  k3s-worker2:
+    image: ubuntu2404-k3s-nfs:latest
+    container_name: k3s-worker2
+    hostname: k3s-worker2
+    privileged: true
+    cgroup: private
+    depends_on:
+      - k3s-lider
+    tmpfs:
+      - /run
+      - /run/lock
+      - /tmp
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - k3s-worker2-rancher:/var/lib/rancher
+      - k3s-worker2-kubelet:/var/lib/kubelet
+    networks:
+      k3s-net:
+        ipv4_address: 172.30.0.12
+
+volumes:
+  k3s-lider-rancher:
+  k3s-lider-kubelet:
+  k3s-worker1-rancher:
+  k3s-worker1-kubelet:
+  k3s-worker2-rancher:
+  k3s-worker2-kubelet:
+  k3s-nfs-datos:
+
+networks:
+  k3s-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

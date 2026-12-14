@@ -1,0 +1,24 @@
+# PersistentVolume NFS compartido (ReadWriteMany) servido desde el nodo líder
+# Sustituye ${NFS_SERVER_IP} (ej. 172.30.0.10) y ${NFS_PATH} (ej. / o /srv/datos) antes de aplicar
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-datos-nfs
+  labels:
+    type: nfs-datos
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    # Múltiples pods en distintos nodos leen /data/entrada y escriben /data/salida simultáneamente
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions:
+    - vers=4.1
+    - hard
+    - timeo=600
+    - retrans=2
+  nfs:
+    server: ${NFS_SERVER_IP}
+    path: "${NFS_PATH}"

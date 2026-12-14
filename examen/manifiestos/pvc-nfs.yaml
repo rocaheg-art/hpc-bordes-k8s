@@ -1,0 +1,13 @@
+# PersistentVolumeClaim ReadWriteMany enlazado al volumen NFS pv-datos-nfs
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-datos-nfs
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: pv-datos-nfs
+  resources:
+    requests:
+      storage: 10Gi
